@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+PYTHONPATH="/app/applet/packages/nexorai-sdk/python:$PYTHONPATH" python3 -m nexorai.cli_shim "$@"

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+PYTHONPATH="/app/applet/packages/nexorai-sdk/python:$PYTHONPATH" python3 -c "import sys; from nexorai.cli_shim import main_vault; sys.argv[0]='nexor-vault'; main_vault()" "$@"

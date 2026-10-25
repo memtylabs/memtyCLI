@@ -1,0 +1,15 @@
+[package]
+name = "nexor-py"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[lib]
+name = "_nexor_core"
+crate-type = ["cdylib"]
+
+[dependencies]
+nexor-core = { path = "../nexor-core" }
+pyo3 = { version = "0.21", features = ["extension-module"] }
+serde_json = "1.0"

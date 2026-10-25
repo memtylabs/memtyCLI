@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/nexor-core",
+    "crates/nexor-cli",
+    "crates/nexor-py",
+]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+authors = ["NexorAI Systems <engineering@nexorai.com>"]
+license = "Apache-2.0"
+homepage = "https://rohannk86.github.io/Open_AI_Bot"
+repository = "https://github.com/rohannk86/Open_AI_Bot"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

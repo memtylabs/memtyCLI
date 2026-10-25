@@ -1,0 +1,55 @@
+[build-system]
+requires = ["maturin>=1.5,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "nexorai-smart-auto"
+version = "0.4.0"
+description = "NexorAI: High-performance Memory-Aware SmartRouter, Temporal MemoryLedger, and Encrypted .nxvault SDK & CLI"
+readme = "README.md"
+authors = [
+    { name = "NexorAI Systems", email = "engineering@nexorai.com" }
+]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+keywords = ["llm", "memory", "routing", "smart-memory", "rust", "tui", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "typing-extensions>=4.5.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+crypto = [
+    "cryptography>=41.0.0",
+]
+mongodb = [
+    "pymongo>=4.5.0",
+]
+all = [
+    "cryptography>=41.0.0",
+    "pymongo>=4.5.0",
+    "httpx>=0.25.0",
+]
+
+[project.scripts]
+nexor = "nexorai.cli_shim:main_nexor"
+nexor-vault = "nexorai.cli_shim:main_vault"
+
+[tool.maturin]
+python-source = "python"
+module-name = "nexorai._nexor_core"
+features = ["pyo3/extension-module"]
+strip = true
+manifest-path = "Cargo.toml"

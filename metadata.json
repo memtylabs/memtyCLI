@@ -1,0 +1,6 @@
+{
+  "name": "NexorAI Unified CLI & SDK Ecosystem",
+  "description": "Production-grade hybrid Rust + Python SDK and CLI ecosystem (nexor & nexor-vault) featuring Value-Memory-Aware SmartRouter, MemoryLedger, .nxvault encryption, ratatui TUI, and MCP server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
